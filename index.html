@@ -35,7 +35,7 @@ h1,h2,h3{font-family:var(--head);line-height:1.02;margin:0;text-transform:upperc
 
 /* header — transparent over hero, like the reference */
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,box-shadow .25s}
-header .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+header .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;transition:padding .25s ease}
 .logo-chip{background:#fff;border-radius:10px;padding:7px 14px;display:inline-flex;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .logo-chip img{height:42px;width:auto}
 nav.main{display:flex;gap:34px;align-items:center}
@@ -52,7 +52,7 @@ header.solid .bar{padding:10px 0}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
 /* taller than the hero so the parallax shift never exposes an edge */
 .hero .bg{position:absolute;left:0;right:0;top:-11%;width:100%;height:122%;object-fit:cover}
-html.fx-on .hero .bg{will-change:transform}
+html.fx-on .hero .bg{will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,63,.55) 0%,rgba(8,38,63,.08) 34%,rgba(8,38,63,.28) 58%,rgba(5,26,43,.92) 100%)}
 .hero .inner{position:relative;z-index:2;padding:150px 0 56px;width:100%}
 .hero .tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
@@ -145,10 +145,9 @@ html.fx-on .hero .bg{will-change:transform}
 .carousel:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 .track{display:flex;gap:10px;height:100%;will-change:transform}
 .slide{position:relative;flex:0 0 calc(100% - 84px);
-  flex-basis:calc(100cqw - 2 * clamp(36px,6.5cqw,62px));height:100%;overflow:hidden;
-  will-change:opacity}
+  flex-basis:calc(100cqw - 2 * clamp(36px,6.5cqw,62px));height:100%;overflow:hidden}
 .slide img{width:100%;height:calc(100% + 64px);margin-top:-32px;object-fit:cover;
-  pointer-events:none;-webkit-user-drag:none;will-change:transform;transition:none}
+  pointer-events:none;-webkit-user-drag:none;transition:none}
 @media (hover:hover){ .proj:hover .slide img{transform:none} }
 
 .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
@@ -280,7 +279,7 @@ html.fx-on .hero-rise{animation:hero-rise .85s cubic-bezier(.22,.61,.36,1) both;
    the parallax transform instead of fighting it. */
 html.fx-on .px{position:relative;overflow:hidden;flex:none}
 html.fx-on .px>img{position:absolute;left:0;top:-8%;width:100%;height:116%;
-  object-fit:cover;will-change:transform;transition:scale .6s ease}
+  object-fit:cover;transition:scale .6s ease}
 html.fx-on .about-grid .photo .px{height:520px}
 html.fx-on .svc .px{height:190px}
 html.fx-on .proj .px{height:300px}
@@ -343,6 +342,9 @@ html.fx-on .case .px{position:absolute;inset:0}
   /* header: logo pill centred, nav centred below it, no hamburger */
   header{position:absolute;background:var(--navy);border-top:5px solid var(--orange)}
   header .bar{flex-direction:column;align-items:center;gap:10px;padding:18px 0 14px}
+  /* no shrink on scroll on mobile — the header scrolls away, and the
+     padding jump was a visible jerk in the first moments of scrolling */
+  header.solid .bar{padding:18px 0 14px}
   .burger{display:none}
   nav.main{display:flex;position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;
     align-items:center;gap:2px 26px;background:transparent;box-shadow:none;padding:0;border-radius:0}
@@ -437,7 +439,7 @@ html.fx-on .case .px{position:absolute;inset:0}
 
 <!-- HOME -->
 <section class="hero" id="home">
-  <img class="bg" data-img="img02" alt="Aerial view of a multi-lane expressway interchange maintained by Rampion" />
+  <img class="bg" fetchpriority="high" decoding="async" data-img="img02" alt="Aerial view of a multi-lane expressway interchange maintained by Rampion" />
   <div class="inner">
     <div class="wrap">
       <div class="tags"><span>Construction</span><span>Highway O&amp;M</span><span>Road Safety</span></div>
@@ -484,7 +486,7 @@ html.fx-on .case .px{position:absolute;inset:0}
         </div>
       </div>
       <figure class="photo reveal" style="margin:0">
-        <img data-img="img03" alt="Rampion site team in safety gear at a toolbox briefing under an expressway" />
+        <img loading="lazy" decoding="async" data-img="img03" alt="Rampion site team in safety gear at a toolbox briefing under an expressway" />
         <figcaption>100+ trained professionals, deployed within 72 hours of contract award.</figcaption>
       </figure>
     </div>
@@ -510,32 +512,32 @@ html.fx-on .case .px{position:absolute;inset:0}
 
     <div class="svc-grid">
       <article class="svc reveal">
-        <img data-img="img04" alt="Highway maintenance vehicle and traffic cones on an expressway" />
+        <img loading="lazy" decoding="async" data-img="img04" alt="Highway maintenance vehicle and traffic cones on an expressway" />
         <div class="body"><span class="num">01</span><h3>Highway Operations &amp; Maintenance</h3>
         <p>Routine and periodic maintenance of national and state highways, ensuring safety and longevity.</p></div>
       </article>
       <article class="svc reveal">
-        <img data-img="img05" alt="Metal beam crash barrier installed along a highway" />
+        <img loading="lazy" decoding="async" data-img="img05" alt="Metal beam crash barrier installed along a highway" />
         <div class="body"><span class="num">02</span><h3>Road Safety Infrastructure</h3>
         <p>Crash barriers, delineators, road studs and safety signage installed per IRC standards.</p></div>
       </article>
       <article class="svc reveal">
-        <img data-img="img06" alt="Foundation casting and reinforcement work at a highway structure" />
+        <img loading="lazy" decoding="async" data-img="img06" alt="Foundation casting and reinforcement work at a highway structure" />
         <div class="body"><span class="num">03</span><h3>Civil Construction</h3>
         <p>Earthwork, drainage, culverts, pavement repair and structural civil works for highway projects.</p></div>
       </article>
       <article class="svc reveal">
-        <img data-img="img07" alt="Median plantation with sprinklers along an expressway" />
+        <img loading="lazy" decoding="async" data-img="img07" alt="Median plantation with sprinklers along an expressway" />
         <div class="body"><span class="num">04</span><h3>Landscaping &amp; Beautification</h3>
         <p>Median plantation, slope protection, green corridor development and highway beautification.</p></div>
       </article>
       <article class="svc reveal">
-        <img data-img="img08" alt="Crew applying fresh zebra crossing road markings" />
+        <img loading="lazy" decoding="async" data-img="img08" alt="Crew applying fresh zebra crossing road markings" />
         <div class="body"><span class="num">05</span><h3>Road Marking &amp; Painting</h3>
         <p>Precision line application, kerb painting and reflective markings for night-time visibility.</p></div>
       </article>
       <article class="svc reveal">
-        <img data-img="img09" alt="ATMS gantry over a highway with traffic management in place" />
+        <img loading="lazy" decoding="async" data-img="img09" alt="ATMS gantry over a highway with traffic management in place" />
         <div class="body"><span class="num">06</span><h3>Traffic Management &amp; ITS</h3>
         <p>ATMS, VMS, VASD, VIDS and PTZ systems with incident management and 24×7 response.</p></div>
       </article>
@@ -604,10 +606,10 @@ html.fx-on .case .px{position:absolute;inset:0}
       <article class="proj reveal">
         <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Delhi–Meerut Expressway photos">
           <div class="track">
-            <div class="slide"><img data-img="img10" alt="Delhi–Meerut Expressway corridor with landscaped medians" /></div>
-            <div class="slide"><img data-img="img07" alt="Median plantation and landscaping along a highway" /></div>
-            <div class="slide"><img data-img="img05" alt="Road safety works on an expressway" /></div>
-            <div class="slide"><img data-img="img11" alt="Crew painting black-and-white kerb markings on a live expressway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img10" alt="Delhi–Meerut Expressway corridor with landscaped medians" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img07" alt="Median plantation and landscaping along a highway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img05" alt="Road safety works on an expressway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img11" alt="Crew painting black-and-white kerb markings on a live expressway" /></div>
           </div>
         </div>
         <div class="body"><span class="kind">Expressway O&amp;M</span>
@@ -620,9 +622,9 @@ html.fx-on .case .px{position:absolute;inset:0}
       <article class="proj reveal">
         <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Delhi Hapur Meerut Expressway photos">
           <div class="track">
-            <div class="slide"><img data-img="img12" alt="Rampion maintenance vehicle with road-work-ahead signage on the Delhi–Hapur–Meerut corridor" /></div>
-            <div class="slide"><img data-img="img04" alt="Highway operations and maintenance crew at work" /></div>
-            <div class="slide"><img data-img="img13" alt="Crew fixing metal beam crash barrier posts with a hydraulic rig" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img12" alt="Rampion maintenance vehicle with road-work-ahead signage on the Delhi–Hapur–Meerut corridor" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img04" alt="Highway operations and maintenance crew at work" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img13" alt="Crew fixing metal beam crash barrier posts with a hydraulic rig" /></div>
           </div>
         </div>
         <div class="body"><span class="kind">Expressway O&amp;M</span>
@@ -634,9 +636,9 @@ html.fx-on .case .px{position:absolute;inset:0}
       <article class="proj reveal">
         <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Kokhraj–Handia Expressway photos">
           <div class="track">
-            <div class="slide"><img data-img="img14" alt="Freshly maintained carriageway with chevron-marked median on the Kokhraj–Handia Expressway" /></div>
-            <div class="slide"><img data-img="img06" alt="Civil construction works beside a highway" /></div>
-            <div class="slide"><img data-img="img03" alt="Rampion site team in safety gear at a toolbox briefing under an expressway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img14" alt="Freshly maintained carriageway with chevron-marked median on the Kokhraj–Handia Expressway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img06" alt="Civil construction works beside a highway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img03" alt="Rampion site team in safety gear at a toolbox briefing under an expressway" /></div>
           </div>
         </div>
         <div class="body"><span class="kind">Expressway O&amp;M</span>
@@ -648,9 +650,9 @@ html.fx-on .case .px{position:absolute;inset:0}
       <article class="proj reveal">
         <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Kotwa–Muzaffarpur Tollway photos">
           <div class="track">
-            <div class="slide"><img data-img="img15" alt="Smooth resurfaced highway stretch on the Kotwa–Muzaffarpur tollway" /></div>
-            <div class="slide"><img data-img="img16" alt="Crane lifting an ATMS structure into place beside a highway" /></div>
-            <div class="slide"><img data-img="img09" alt="Intelligent traffic systems equipment on a highway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img15" alt="Smooth resurfaced highway stretch on the Kotwa–Muzaffarpur tollway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img16" alt="Crane lifting an ATMS structure into place beside a highway" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img09" alt="Intelligent traffic systems equipment on a highway" /></div>
           </div>
         </div>
         <div class="body"><span class="kind">Tollway O&amp;M</span>
@@ -662,9 +664,9 @@ html.fx-on .case .px{position:absolute;inset:0}
       <article class="proj reveal">
         <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Anishabad–Arwal NH-139 photos">
           <div class="track">
-            <div class="slide"><img data-img="img17" alt="Crew maintaining the shoulder and plantation along NH-139, Anishabad–Arwal" /></div>
-            <div class="slide"><img data-img="img08" alt="Road marking machine applying lane markings" /></div>
-            <div class="slide"><img data-img="img02" alt="Aerial view of a multi-lane expressway interchange maintained by Rampion" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img17" alt="Crew maintaining the shoulder and plantation along NH-139, Anishabad–Arwal" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img08" alt="Road marking machine applying lane markings" /></div>
+            <div class="slide"><img loading="lazy" decoding="async" data-img="img02" alt="Aerial view of a multi-lane expressway interchange maintained by Rampion" /></div>
           </div>
         </div>
         <div class="body"><span class="kind">National Highway O&amp;M</span>
@@ -679,19 +681,19 @@ html.fx-on .case .px{position:absolute;inset:0}
     <h2 style="font-size:clamp(30px,4vw,42px)">Work on the ground</h2>
     <div class="case-grid">
       <article class="case reveal">
-        <img data-img="img16" alt="Crane lifting an ATMS structure into place beside a highway" />
+        <img loading="lazy" decoding="async" data-img="img16" alt="Crane lifting an ATMS structure into place beside a highway" />
         <div class="body"><span class="kind">Completed project</span><h3>ATMS Installation</h3>
         <p>Advanced Traffic Management Systems — precision foundation casting, efficient crane operation
            and real-time data integration for intelligent monitoring.</p></div>
       </article>
       <article class="case reveal">
-        <img data-img="img13" alt="Crew fixing metal beam crash barrier posts with a hydraulic rig" />
+        <img loading="lazy" decoding="async" data-img="img13" alt="Crew fixing metal beam crash barrier posts with a hydraulic rig" />
         <div class="body"><span class="kind">Road safety</span><h3>MBCB Fixing Work</h3>
         <p>Heavy-duty metal beam crash barrier installation with accurate alignment — critical impact
            absorption for enhanced commuter safety.</p></div>
       </article>
       <article class="case reveal">
-        <img data-img="img11" alt="Crew painting black-and-white kerb markings on a live expressway" />
+        <img loading="lazy" decoding="async" data-img="img11" alt="Crew painting black-and-white kerb markings on a live expressway" />
         <div class="body"><span class="kind">Road marking</span><h3>Painting Works</h3>
         <p>Precision line application, anti-corrosive structural painting and high-visibility kerb
            painting with durable, weather-resistant reflective finishes.</p></div>
@@ -907,29 +909,64 @@ html.fx-on .case .px{position:absolute;inset:0}
     // 1b: parallax — hero background and every framed photo drift slower
     // than the page. Each photo is 16% taller than its frame (8% slack top
     // and bottom) and shifts at most 7% of the frame height, so an edge is
-    // never exposed. One rAF-throttled pass handles all of them.
+    // never exposed.
+    //
+    // Smoothness: the old version set each transform directly from the
+    // scroll position on every scroll frame, so every uneven scroll delta
+    // (touch momentum, fast flicks, slow drags) showed up as a jerk, and
+    // reading each frame's rect between transform writes forced a layout
+    // reflow per photo per frame. Now a single rAF loop eases the current
+    // shift toward its scroll target (frame-rate-independent lerp, ~70ms
+    // time constant), all rect reads are batched before all writes, and
+    // the loop stops by itself once everything has settled.
     var hero=document.querySelector('.hero'), heroBg=document.querySelector('.hero .bg');
-    var ticking=false;
-    function parallax(){
-      ticking=false;
-      var y=window.scrollY, vh=window.innerHeight;
-      if(hero && heroBg && y<=hero.offsetHeight)
-        heroBg.style.transform='translate3d(0,'+(y*0.24).toFixed(1)+'px,0)';
-      for(var i=0;i<pxImgs.length;i++){
-        var r=pxImgs[i].frame.getBoundingClientRect();
-        if(r.bottom<0 || r.top>vh) continue; // off-screen: nothing to move
+    var heroCur=null, pxRaf=null, pxLast=0;
+    pxImgs.forEach(function(it){ it.cur=null; });
+    function parallaxFrame(now){
+      pxRaf=null;
+      var dt=pxLast?Math.min(now-pxLast,50):16.7;
+      pxLast=now;
+      var alpha=1-Math.exp(-dt/70); // smoothing, same feel at 60/90/120Hz
+      var y=window.scrollY, vh=window.innerHeight, active=false, i, r, p;
+      // --- reads first (no writes interleaved, so no forced reflows) ---
+      var heroH=hero?hero.offsetHeight:0;
+      var targets=new Array(pxImgs.length);
+      for(i=0;i<pxImgs.length;i++){
+        r=pxImgs[i].frame.getBoundingClientRect();
+        if(r.bottom<-40 || r.top>vh+40){ targets[i]=null; continue; }
         // -1 as the frame leaves the top, 0 centred, +1 entering at bottom
-        var p=(r.top+r.height/2-vh/2)/((vh+r.height)/2);
-        var shift=-p*r.height*0.07;
-        pxImgs[i].img.style.transform='translate3d(0,'+shift.toFixed(1)+'px,0)';
+        p=(r.top+r.height/2-vh/2)/((vh+r.height)/2);
+        targets[i]=-p*r.height*0.07;
       }
+      // --- then writes, each eased toward its target ---
+      if(hero && heroBg && y<=heroH+40){
+        var heroTarget=Math.min(y,heroH)*0.24;
+        if(heroCur===null) heroCur=heroTarget; // first frame: no intro glide
+        heroCur+=(heroTarget-heroCur)*alpha;
+        if(Math.abs(heroTarget-heroCur)>0.05) active=true;
+        else heroCur=heroTarget;
+        heroBg.style.transform='translate3d(0,'+heroCur.toFixed(2)+'px,0)';
+      }
+      for(i=0;i<pxImgs.length;i++){
+        if(targets[i]===null){ pxImgs[i].cur=null; continue; }
+        if(pxImgs[i].cur===null) pxImgs[i].cur=targets[i];
+        pxImgs[i].cur+=(targets[i]-pxImgs[i].cur)*alpha;
+        if(Math.abs(targets[i]-pxImgs[i].cur)>0.05) active=true;
+        else pxImgs[i].cur=targets[i];
+        pxImgs[i].img.style.transform=
+          'translate3d(0,'+pxImgs[i].cur.toFixed(2)+'px,0)';
+      }
+      // keep easing after the scroll stops until settled; scroll/resize
+      // events below restart the loop whenever the target moves again
+      if(active) pxRaf=requestAnimationFrame(parallaxFrame);
+      else pxLast=0;
     }
     function queueParallax(){
-      if(!ticking){ ticking=true; requestAnimationFrame(parallax); }
+      if(!pxRaf) pxRaf=requestAnimationFrame(parallaxFrame);
     }
     window.addEventListener('scroll',queueParallax,{passive:true});
     window.addEventListener('resize',queueParallax);
-    parallax();
+    queueParallax();
   }
 
   /* Endless strip: the photo set is tripled in the DOM and we live in the
@@ -1126,19 +1163,23 @@ html.fx-on .case .px{position:absolute;inset:0}
     render();
     scheduleAuto(3000 + delay);
     return {
-      parallax: function(){
-        if (reduced) return;
+      // target only — the shared loop below eases toward it, same as the
+      // hero/photo parallax, instead of snapping to each scroll position
+      parallaxTarget: function(){
+        if (reduced) return null;
         var r = root.getBoundingClientRect();
-        if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
+        if (r.bottom < -80 || r.top > window.innerHeight + 80) return null;
         var p = ((r.top + r.height / 2) - window.innerHeight / 2) / window.innerHeight;
         p = Math.max(-1, Math.min(1, p));
-        var ty = Math.round(p * -24 * 10) / 10;
-        if (ty === lastParallax) return;
+        return p * -24;
+      },
+      applyParallax: function(ty){
+        if (lastParallax !== null && Math.abs(ty - lastParallax) < 0.01) return;
         lastParallax = ty;
-        imgs.forEach(function(img){
-          img.style.transform = "translate3d(0," + ty + "px,0)";
-        });
-      }
+        var t = "translate3d(0," + ty.toFixed(2) + "px,0)";
+        imgs.forEach(function(img){ img.style.transform = t; });
+      },
+      pxCur: null
     };
   }
 
@@ -1148,15 +1189,31 @@ html.fx-on .case .px{position:absolute;inset:0}
     if (c) carousels.push(c);
   });
 
-  /* Subtle vertical parallax inside every photo frame, rAF-throttled. */
-  var cTicking = false;
-  function carouselOnScroll(){
-    if (cTicking || reduced) return;
-    cTicking = true;
-    requestAnimationFrame(function(){
-      cTicking = false;
-      carousels.forEach(function(c){ c.parallax(); });
+  /* Subtle vertical parallax inside every photo strip: one rAF loop eases
+     each strip toward its scroll target (same ~70ms lerp as the hero), all
+     rect reads batched before writes, loop stops once settled. */
+  var cRaf = null, cLast = 0;
+  function carouselFrame(now){
+    cRaf = null;
+    var dt = cLast ? Math.min(now - cLast, 50) : 16.7;
+    cLast = now;
+    var alpha = 1 - Math.exp(-dt / 70);
+    var targets = carousels.map(function(c){ return c.parallaxTarget(); });
+    var active = false;
+    carousels.forEach(function(c, i){
+      if (targets[i] === null){ c.pxCur = null; return; }
+      if (c.pxCur === null) c.pxCur = targets[i];
+      c.pxCur += (targets[i] - c.pxCur) * alpha;
+      if (Math.abs(targets[i] - c.pxCur) > 0.05) active = true;
+      else c.pxCur = targets[i];
+      c.applyParallax(c.pxCur);
     });
+    if (active) cRaf = requestAnimationFrame(carouselFrame);
+    else cLast = 0;
+  }
+  function carouselOnScroll(){
+    if (reduced || cRaf) return;
+    cRaf = requestAnimationFrame(carouselFrame);
   }
   window.addEventListener("scroll", carouselOnScroll, { passive: true });
   window.addEventListener("resize", carouselOnScroll);
