@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Rampion Construction & Developers Pvt. Ltd. — highway operations & maintenance, road safety, civil construction and landscaping across North India. Building safer roads, creating better infrastructure." />
+<link rel="icon" href="data:," />
+<title>Rampion Construction &amp; Developers Pvt. Ltd. — Highway O&amp;M, Road Safety &amp; Civil Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#08263f; --navy2:#0b3557; --ink:#14202b; --muted:#55636f;
+  --orange:#f5821f; --orange-d:#d96d0d; --blue:#1b7fc1;
+  --bg:#ffffff; --soft:#f2f5f8; --line:#dde4ea; --radius:14px;
+  --head:"Barlow Condensed",Arial,sans-serif; --body:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block} img[data-img]:not([src]){opacity:0} a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.eyebrow{font-family:var(--head);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--orange-d);font-size:15px;margin:0 0 10px}
+.sec{padding:84px 0} .sec h2{font-size:clamp(36px,5vw,54px);color:var(--navy)}
+.sec .lead{color:var(--muted);font-size:18px;max-width:760px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:8px;
+  font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body)}
+.btn-orange{background:var(--orange);color:#fff}.btn-orange:hover{background:var(--orange-d)}
+.btn-ghost{border-color:rgba(255,255,255,.85);color:#fff;background:rgba(8,38,63,.25)}
+.btn-ghost:hover{background:rgba(8,38,63,.5)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+
+/* header — transparent over hero, like the reference */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,box-shadow .25s}
+header .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo-chip{background:#fff;border-radius:10px;padding:7px 14px;display:inline-flex;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.logo-chip img{height:42px;width:auto}
+nav.main{display:flex;gap:34px;align-items:center}
+nav.main a{color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:10px 2px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+nav.main a:hover{color:var(--orange)}
+nav.main a.cta{background:var(--orange);padding:11px 20px;border-radius:8px;text-shadow:none}
+nav.main a.cta:hover{background:var(--orange-d);color:#fff}
+header.solid{background:rgba(8,38,63,.97);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+header.solid .bar{padding:10px 0}
+.burger{display:none;background:rgba(8,38,63,.55);border:1px solid rgba(255,255,255,.6);border-radius:8px;
+  width:48px;height:48px;color:#fff;font-size:24px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
+/* taller than the hero so the parallax shift never exposes an edge */
+.hero .bg{position:absolute;left:0;right:0;top:-11%;width:100%;height:122%;object-fit:cover}
+html.fx-on .hero .bg{will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,63,.55) 0%,rgba(8,38,63,.08) 34%,rgba(8,38,63,.28) 58%,rgba(5,26,43,.92) 100%)}
+.hero .inner{position:relative;z-index:2;padding:150px 0 56px;width:100%}
+.hero .tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.hero .tags span{font-family:var(--head);font-weight:700;letter-spacing:.18em;font-size:14px;
+  border:1.5px solid rgba(255,255,255,.75);padding:6px 14px;border-radius:999px;background:rgba(8,38,63,.35)}
+.hero h1{font-size:clamp(34px,6.6vw,84px);font-weight:700;max-width:18ch;overflow-wrap:normal;word-break:normal}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.sub{font-size:clamp(17px,2.2vw,21px);max-width:640px;margin:20px 0 30px;color:#e8eff5}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.stats{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.28);margin-top:52px}
+.stats .grid{display:grid;grid-template-columns:repeat(6,1fr)}
+.stat{padding:22px 14px 6px;border-left:1px solid rgba(255,255,255,.22)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--head);font-size:40px;font-weight:700;display:block;line-height:1}
+.stat b i{font-style:normal;color:var(--orange)}
+.stat>span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#c9d6e1;font-weight:600}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.about-grid .photo{border-radius:var(--radius);overflow:hidden;position:relative}
+.about-grid .photo img{width:100%;height:520px;object-fit:cover}
+.about-grid .photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 22px 16px;color:#fff;font-weight:600;
+  background:linear-gradient(transparent,rgba(5,26,43,.88))}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.pillar{background:var(--soft);border-radius:10px;padding:18px}
+.pillar b{font-family:var(--head);font-size:21px;text-transform:uppercase;color:var(--navy);display:block;line-height:1.1}
+.pillar span{color:var(--muted);font-size:14.5px}
+.timeline{margin-top:64px;border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.tl{padding:26px 18px 0 0;position:relative}
+.tl::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.tl b{font-family:var(--head);font-size:32px;color:var(--navy)}
+.tl p{margin:4px 0 0;color:var(--muted);font-size:15px;font-weight:500}
+.quote{margin:44px 0 0;font-family:var(--head);font-size:clamp(24px,3.4vw,34px);text-transform:uppercase;color:var(--navy);font-weight:600}
+.quote i{color:var(--orange);font-style:normal}
+
+/* services */
+.services{background:var(--navy);color:#fff}
+.services h2{color:#fff}.services .lead{color:#b9c9d6}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.svc{background:#0d2f4d;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.svc img{width:100%;height:190px;object-fit:cover}
+.svc .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc .num{font-family:var(--head);color:var(--orange);font-weight:700;letter-spacing:.2em;font-size:14px}
+.svc h3{font-size:27px}
+.svc p{margin:0;color:#b9c9d6;font-size:15.5px}
+.caps{margin-top:52px}
+.caps h3{font-size:26px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips span{border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:7px 15px;font-size:14.5px;font-weight:500;color:#e6eef5}
+
+/* delivery + why */
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:46px}
+.step{border-top:4px solid var(--orange);background:var(--soft);border-radius:0 0 10px 10px;padding:20px 16px}
+.step b{font-family:var(--head);font-size:34px;color:var(--navy);display:block;line-height:1}
+.step h3{font-size:20px;margin:8px 0 6px;color:var(--navy)}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+.why{background:var(--soft)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.why-card h3{font-size:24px;color:var(--navy);margin-bottom:8px}
+.why-card p{margin:0;color:var(--muted);font-size:15.5px}
+.badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.badges span{background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;padding:12px 20px;border-radius:8px;font-size:16px}
+.badges span i{color:var(--orange);font-style:normal}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:46px}
+.proj{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.proj:first-child{grid-column:1/-1}
+.proj img{width:100%;height:300px;object-fit:cover}
+.proj:first-child img{height:420px}
+.proj .body{padding:24px 26px 26px}
+.proj .kind{font-family:var(--head);font-weight:700;letter-spacing:.2em;color:var(--orange-d);font-size:14px;text-transform:uppercase}
+.proj h3{font-size:30px;color:var(--navy);margin:6px 0 10px}
+.proj p{margin:0;color:var(--muted);font-size:15.5px}
+.proj ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.proj li{background:var(--soft);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:var(--navy2)}
+/* Corridor photo strips: main photo centred, a very faded peek of the
+   previous photo on the left and the next on the right — the cue that there
+   is more to slide to, either way, with no arrows, labels or numbers.
+   The script fades the side peeks right down and brings each photo to full
+   strength as it reaches the centre; photos loop endlessly both ways. */
+.carousel{position:relative;overflow:hidden;height:300px;background:#fff;flex:none;
+  touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;container-type:inline-size}
+.proj:first-child .carousel{height:420px}
+.carousel.dragging{cursor:grabbing}
+.carousel:focus{outline:none}
+.carousel:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.track{display:flex;gap:10px;height:100%;will-change:transform}
+.slide{position:relative;flex:0 0 calc(100% - 84px);
+  flex-basis:calc(100cqw - 2 * clamp(36px,6.5cqw,62px));height:100%;overflow:hidden;
+  will-change:opacity}
+.slide img{width:100%;height:calc(100% + 64px);margin-top:-32px;object-fit:cover;
+  pointer-events:none;-webkit-user-drag:none;will-change:transform;transition:none}
+@media (hover:hover){ .proj:hover .slide img{transform:none} }
+
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.case{position:relative;border-radius:var(--radius);overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(5,26,43,.92))}
+.case .body{position:relative;z-index:2;padding:22px}
+.case .kind{font-family:var(--head);font-weight:700;letter-spacing:.2em;color:var(--orange);font-size:13px;text-transform:uppercase}
+.case h3{font-size:28px;margin:4px 0 6px}
+.case p{margin:0;font-size:14.5px;color:#d7e2ec}
+
+/* clients */
+.clients{background:var(--soft);padding:64px 0;text-align:center}
+.client-names{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 54px;margin-top:30px}
+.client-names span{font-family:var(--head);font-size:30px;font-weight:700;text-transform:uppercase;color:#8fa1b0;letter-spacing:.04em}
+.clients p.note{color:var(--muted);margin:26px auto 0;max-width:640px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;margin-top:8px}
+.c-block{padding:20px 0;border-bottom:1px solid var(--line)}
+.c-block:first-child{padding-top:6px}
+.c-block h3{font-size:19px;letter-spacing:.16em;color:var(--orange-d)}
+.c-block p{margin:7px 0 0;font-size:17px}
+.c-block a{text-decoration:none;font-weight:600;color:var(--navy)}
+.c-block a:hover{color:var(--orange-d)}
+form.enquiry{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+form.enquiry h3{font-size:28px;color:var(--navy);margin-bottom:4px}
+form.enquiry p{color:var(--muted);margin:0 0 20px;font-size:15px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+label{font-weight:600;font-size:14.5px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;
+  font-family:var(--body);font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn-wa{background:#1faa55;color:#fff}.btn-wa:hover{background:#178a44}
+
+/* footer */
+footer{background:var(--navy);color:#c9d6e1;padding:56px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;align-items:flex-start}
+footer .tag{font-family:var(--head);font-size:24px;text-transform:uppercase;color:#fff;font-weight:600;max-width:26ch;line-height:1.15;margin-top:18px}
+footer nav{display:flex;flex-direction:column;gap:6px}
+footer nav a{color:#c9d6e1;text-decoration:none;font-weight:500;padding:6px 0}
+footer nav a:hover{color:var(--orange)}
+.foot-base{border-top:1px solid rgba(255,255,255,.16);margin-top:40px;padding-top:20px;font-size:14px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;
+  background:#1faa55;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 22px;
+  box-shadow:0 10px 28px rgba(0,0,0,.3);display:inline-flex;gap:9px;align-items:center;min-height:52px}
+/* ===== Scroll effects (1d: all, subtle) =====
+   1a fade-up sections · 1b parallax on every photo (hero + all card/about/
+   case images) · 1c stats count-up.
+   Everything is gated behind .fx-on, which the script only adds when motion
+   is allowed — so no-JS and reduced-motion visitors see the plain page. */
+.reveal{opacity:1;transform:none}
+html.fx-on .reveal{opacity:0;transform:translateY(26px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);
+  transition-delay:var(--d,0ms)}
+html.fx-on .reveal.in{opacity:1;transform:none}
+/* hero copy rises in on load, staggered */
+@keyframes hero-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+html.fx-on .hero-rise{animation:hero-rise .85s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0ms)}
+/* mobile section rule draws itself in as the heading arrives */
+@media (max-width:680px){
+  html.fx-on .sec h2.reveal::after,html.fx-on .clients h2.reveal::after{
+    transform:scaleX(0);transition:transform .6s ease .3s}
+  html.fx-on .sec h2.reveal.in::after,html.fx-on .clients h2.reveal.in::after{transform:scaleX(1)}
+}
+/* gentle image zoom on cards (pointer devices only) */
+.svc img,.proj img,.case img,.about-grid .photo img{transition:transform .6s ease}
+@media (hover:hover){
+  .svc:hover img,.proj:hover img,.case:hover img{transform:scale(1.05)}
+  .about-grid .photo:hover img{transform:scale(1.03)}
+}
+/* parallax frames: the script wraps each photo in a .px clipping frame and
+   drifts the (taller-than-frame) image inside it as you scroll. The frame
+   takes over the height the img used to carry, so layout never shifts.
+   Hover zoom moves to the standalone `scale` property so it composes with
+   the parallax transform instead of fighting it. */
+html.fx-on .px{position:relative;overflow:hidden;flex:none}
+html.fx-on .px>img{position:absolute;left:0;top:-8%;width:100%;height:116%;
+  object-fit:cover;will-change:transform;transition:scale .6s ease}
+html.fx-on .about-grid .photo .px{height:520px}
+html.fx-on .svc .px{height:190px}
+html.fx-on .proj .px{height:300px}
+html.fx-on .proj:first-child .px{height:420px}
+html.fx-on .case .px{position:absolute;inset:0}
+@media (hover:hover){
+  html.fx-on .svc:hover .px>img,html.fx-on .proj:hover .px>img,
+  html.fx-on .case:hover .px>img{scale:1.05}
+  html.fx-on .about-grid .photo:hover .px>img{scale:1.03}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html.fx-on .reveal,html.fx-on .hero-rise{opacity:1;transform:none;transition:none;animation:none}
+  .svc img,.proj img,.case img,.about-grid .photo img{transition:none}
+  .svc:hover img,.proj:hover img,.case:hover img,
+  .about-grid .photo:hover img{transform:none;scale:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:980px){
+  .svc-grid,.why-grid,.case-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .stats .grid{grid-template-columns:repeat(3,1fr)}
+  .stat{border-left:0;padding-left:0}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .timeline{grid-template-columns:repeat(2,1fr);gap:26px 18px;border-top:0}
+  .tl{border-top:2px solid var(--line);padding-top:20px}.tl::before{top:-7px}
+}
+@media (max-width:680px){
+  .sec{padding:60px 0}
+  nav.main{display:none;position:absolute;top:100%;left:16px;right:16px;background:var(--navy);border-radius:12px;
+    flex-direction:column;align-items:stretch;gap:2px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  nav.main.open{display:flex}
+  nav.main a{padding:13px 12px;text-shadow:none}
+  nav.main a.cta{text-align:center;margin-top:8px}
+  .burger{display:block}
+  .logo-chip img{height:34px}
+  .hero .inner{padding-top:120px}
+  .svc-grid,.why-grid,.case-grid,.proj-grid,.frow{grid-template-columns:1fr}
+  .proj:first-child img{height:280px}.proj img{height:240px}
+  .carousel{height:240px}
+  .proj:first-child .carousel{height:280px}
+  html.fx-on .proj .px{height:240px}
+  html.fx-on .proj:first-child .px{height:280px}
+  .pillars{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .about-grid .photo img{height:340px}
+  html.fx-on .about-grid .photo .px{height:340px}
+  .stat b{font-size:32px}
+  .wa-float{padding:13px 18px}
+
+  /* ===== Mobile only: everything centred on one central vertical axis =====
+     (desktop layout above 680px is untouched) */
+  body{text-align:center}
+  .eyebrow{padding-left:.22em}
+  .sec .lead{margin-inline:auto}
+  .sec h2::after,.clients h2::after{content:"";display:block;width:56px;height:4px;
+    background:var(--orange);border-radius:2px;margin:16px auto 0}
+
+  /* header: logo pill centred, nav centred below it, no hamburger */
+  header{position:absolute;background:var(--navy);border-top:5px solid var(--orange)}
+  header .bar{flex-direction:column;align-items:center;gap:10px;padding:18px 0 14px}
+  .burger{display:none}
+  nav.main{display:flex;position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;
+    align-items:center;gap:2px 26px;background:transparent;box-shadow:none;padding:0;border-radius:0}
+  nav.main a{padding:8px 2px;font-size:17px}
+  nav.main a.cta{background:transparent;color:var(--orange);padding:8px 2px;margin-top:0}
+  nav.main a.cta:hover{background:transparent;color:#fff}
+
+  /* hero */
+  .hero .inner{padding-top:248px}
+  .hero .tags{justify-content:center}
+  .hero h1{margin-inline:auto}
+  .hero h1::after{content:"";display:block;width:56px;height:4px;background:var(--orange);
+    border-radius:2px;margin:22px auto 0}
+  .hero p.sub{margin-inline:auto}
+  .hero .actions{justify-content:center}
+  .stats{border-top:0;margin-top:40px}
+  .stats .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{border:0;background:rgba(255,255,255,.09);border-radius:12px;padding:18px 10px 14px}
+  .stat:first-child{padding-left:10px}
+
+  /* about */
+  .about-grid .photo figcaption{text-align:center}
+  .pillar{text-align:center}
+  .tl{padding-right:0}
+  .tl::before{left:50%;transform:translateX(-50%)}
+  .quote{text-align:center}
+
+  /* services / delivery / why */
+  .svc .body{align-items:center;text-align:center}
+  .chips{justify-content:center}
+  .step{text-align:center}
+  .why-card{text-align:center}
+  .badges{justify-content:center}
+
+  /* projects */
+  .proj .body{text-align:center}
+  .proj ul{justify-content:center}
+  .case .body{width:100%;text-align:center}
+
+  /* clients: equal 2×2 grid so the four names align on both axes
+     (flex-wrap left them in uneven 1-2-1 rows) */
+  .client-names{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;
+    max-width:520px;margin:34px auto 0}
+  .client-names span{display:flex;align-items:center;justify-content:center;
+    text-align:center;line-height:1.1;font-size:clamp(20px,6.8vw,28px)}
+
+  /* contact + form */
+  .c-block{text-align:center}
+  form.enquiry{text-align:center}
+  form.enquiry p{margin-inline:auto}
+  label{text-align:center}
+  input,select,textarea{text-align:center}
+  .form-actions{justify-content:center}
+
+  /* footer: single centred column on the axis */
+  footer{padding-bottom:calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{flex-direction:column;align-items:center;text-align:center;gap:30px}
+  .foot>div{display:flex;flex-direction:column;align-items:center}
+  footer .tag{margin-inline:auto}
+  footer .tag::after{content:"";display:block;width:56px;height:4px;background:var(--orange);
+    border-radius:2px;margin:18px auto 0}
+  footer nav{align-items:center}
+  footer nav[aria-label="Footer"]::before{content:"Quick links"}
+  footer nav[aria-label="Contact links"]::before{content:"Contact"}
+  footer nav::before{font-family:var(--head);font-weight:700;letter-spacing:.22em;padding-left:.22em;
+    text-transform:uppercase;color:var(--orange);font-size:16px;margin-bottom:8px}
+  .foot-base{flex-direction:column;align-items:center;text-align:center}
+
+  /* WhatsApp button in-flow in the footer, centred — never overlaps content */
+  .wa-float{position:static;transform:none;white-space:nowrap;width:fit-content;
+    margin:34px auto 0;box-shadow:none;padding:14px 34px}
+}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap bar">
+    <a class="logo-chip" href="#home" aria-label="Rampion Construction — home">
+      <img data-img="img01" alt="Rampion Construction and Developers Pvt. Ltd." />
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About us</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <img class="bg" data-img="img02" alt="Aerial view of a multi-lane expressway interchange maintained by Rampion" />
+  <div class="inner">
+    <div class="wrap">
+      <div class="tags"><span>Construction</span><span>Highway O&amp;M</span><span>Road Safety</span></div>
+      <h1>Building safer roads. <em>Creating better infrastructure.</em></h1>
+      <p class="sub">Rampion Construction &amp; Developers Pvt. Ltd. delivers end-to-end highway maintenance,
+        civil construction, road safety and operational support for NHAI, MoRTH, EPC contractors and
+        infrastructure developers across North India.</p>
+      <div class="actions">
+        <a class="btn btn-orange" href="#contact">Start an enquiry</a>
+        <a class="btn btn-ghost" href="#projects">See our projects</a>
+      </div>
+      <div class="stats" aria-label="Company at a glance">
+        <div class="grid">
+          <div class="stat"><b><span data-count="18">18</span><i>+</i></b><span>Years legacy</span></div>
+          <div class="stat"><b><span data-count="100">100</span><i>+</i></b><span>Professionals</span></div>
+          <div class="stat"><b>₹<span data-count="15">15</span><i>Cr+</i></b><span>Annual turnover</span></div>
+          <div class="stat"><b><span data-count="4">4</span><i>+</i></b><span>States served</span></div>
+          <div class="stat"><b>2021</b><span>Construction division</span></div>
+          <div class="stat"><b><span data-count="6">6</span></b><span>Service verticals</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2>Trusted infrastructure partner</h2>
+        <p class="lead">Headquartered in Noida, Rampion is a specialist infrastructure company delivering
+          highway maintenance, civil construction, road safety and operational support services with
+          precision and reliability since 2021.</p>
+        <p class="lead">Since our inception in 2007, Rampion has evolved from a specialised branding agency
+          into a multi-disciplinary infrastructure company — expanding into construction, highway
+          operations and road safety, and delivering critical projects across multiple states that drive
+          India's infrastructure growth.</p>
+        <div class="pillars">
+          <div class="pillar"><b>Specialist expertise</b><span>Highway O&amp;M and road safety as core, not sidelines.</span></div>
+          <div class="pillar"><b>Proven track record</b><span>Live expressway corridors under our care, mile after mile.</span></div>
+          <div class="pillar"><b>Pan-North India presence</b><span>Teams and equipment deployed across 4+ states.</span></div>
+        </div>
+      </div>
+      <figure class="photo reveal" style="margin:0">
+        <img data-img="img03" alt="Rampion site team in safety gear at a toolbox briefing under an expressway" />
+        <figcaption>100+ trained professionals, deployed within 72 hours of contract award.</figcaption>
+      </figure>
+    </div>
+
+    <div class="timeline reveal" aria-label="Growth journey">
+      <div class="tl"><b>2007</b><p>Advertising &amp; branding operations</p></div>
+      <div class="tl"><b>2021</b><p>Construction division established</p></div>
+      <div class="tl"><b>2022</b><p>Highway O&amp;M expansion</p></div>
+      <div class="tl"><b>2023</b><p>Road safety &amp; landscaping services</p></div>
+      <div class="tl"><b>2025</b><p>Multi-state infrastructure operations</p></div>
+    </div>
+    <p class="quote">“From branding to building — <i>a legacy of excellence.”</i></p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <p class="eyebrow">Core services</p>
+    <h2>Integrated infrastructure solutions</h2>
+    <p class="lead">Six service verticals covering the full life of a highway corridor — from the crash
+      barrier to the median plantation, from routine upkeep to intelligent traffic systems.</p>
+
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <img data-img="img04" alt="Highway maintenance vehicle and traffic cones on an expressway" />
+        <div class="body"><span class="num">01</span><h3>Highway Operations &amp; Maintenance</h3>
+        <p>Routine and periodic maintenance of national and state highways, ensuring safety and longevity.</p></div>
+      </article>
+      <article class="svc reveal">
+        <img data-img="img05" alt="Metal beam crash barrier installed along a highway" />
+        <div class="body"><span class="num">02</span><h3>Road Safety Infrastructure</h3>
+        <p>Crash barriers, delineators, road studs and safety signage installed per IRC standards.</p></div>
+      </article>
+      <article class="svc reveal">
+        <img data-img="img06" alt="Foundation casting and reinforcement work at a highway structure" />
+        <div class="body"><span class="num">03</span><h3>Civil Construction</h3>
+        <p>Earthwork, drainage, culverts, pavement repair and structural civil works for highway projects.</p></div>
+      </article>
+      <article class="svc reveal">
+        <img data-img="img07" alt="Median plantation with sprinklers along an expressway" />
+        <div class="body"><span class="num">04</span><h3>Landscaping &amp; Beautification</h3>
+        <p>Median plantation, slope protection, green corridor development and highway beautification.</p></div>
+      </article>
+      <article class="svc reveal">
+        <img data-img="img08" alt="Crew applying fresh zebra crossing road markings" />
+        <div class="body"><span class="num">05</span><h3>Road Marking &amp; Painting</h3>
+        <p>Precision line application, kerb painting and reflective markings for night-time visibility.</p></div>
+      </article>
+      <article class="svc reveal">
+        <img data-img="img09" alt="ATMS gantry over a highway with traffic management in place" />
+        <div class="body"><span class="num">06</span><h3>Traffic Management &amp; ITS</h3>
+        <p>ATMS, VMS, VASD, VIDS and PTZ systems with incident management and 24×7 response.</p></div>
+      </article>
+    </div>
+
+    <div class="caps reveal">
+      <h3>Expertise across the value chain</h3>
+      <div class="chips">
+        <span>Road cleaning</span><span>Median maintenance</span><span>Pothole repair</span><span>Crack sealing</span>
+        <span>Microsurfacing</span><span>Route patrolling</span><span>Crane services</span><span>Ambulance services</span>
+        <span>ATCC</span><span>Signages</span><span>MBCB</span><span>Delineators</span><span>Slope stabilisation</span>
+        <span>Green corridors</span><span>Drain cleaning</span><span>Desilting</span><span>Culvert maintenance</span>
+        <span>ROW cleaning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE DELIVER -->
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Execution model</p>
+    <h2>How we deliver</h2>
+    <p class="lead">Every project delivered on time, on budget, and to specification.</p>
+    <div class="steps">
+      <div class="step reveal"><b>01</b><h3>Survey</h3><p>Site assessment, condition mapping and scope definition.</p></div>
+      <div class="step reveal"><b>02</b><h3>Planning</h3><p>Resource allocation, method statements and scheduling.</p></div>
+      <div class="step reveal"><b>03</b><h3>Approvals</h3><p>Regulatory clearances, DPR submission and compliance.</p></div>
+      <div class="step reveal"><b>04</b><h3>Execution</h3><p>Skilled workforce deployment with quality materials.</p></div>
+      <div class="step reveal"><b>05</b><h3>Quality assurance</h3><p>Third-party testing, IRC compliance and documentation.</p></div>
+      <div class="step reveal"><b>06</b><h3>Maintenance</h3><p>Post-completion monitoring and long-term support.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why">
+  <div class="wrap">
+    <p class="eyebrow">Why Rampion</p>
+    <h2>Built on trust and performance</h2>
+    <div class="why-grid">
+      <div class="why-card reveal"><h3>Regional expertise</h3><p>Deep knowledge of Northern India's highway network and regulatory landscape.</p></div>
+      <div class="why-card reveal"><h3>Experienced workforce</h3><p>100+ trained professionals with domain-specific certifications.</p></div>
+      <div class="why-card reveal"><h3>Strong compliance</h3><p>Full adherence to NHAI, IRC and MoRTH standards and guidelines.</p></div>
+      <div class="why-card reveal"><h3>Safety-first culture</h3><p>Zero-compromise approach to workplace and road-user safety, with PPE enforcement and safety audits.</p></div>
+      <div class="why-card reveal"><h3>Rapid mobilisation</h3><p>Teams and equipment deployed within 72 hours of contract award.</p></div>
+      <div class="why-card reveal"><h3>Reliable delivery</h3><p>Consistent on-time completion with documented quality records and a dedicated project manager per engagement.</p></div>
+    </div>
+    <div class="badges">
+      <span><i>100%</i> SOP adherence</span>
+      <span><i>Zero</i> major incidents</span>
+      <span>ISO-aligned processes</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Project portfolio</p>
+    <h2>Corridors under our care</h2>
+    <p class="lead">Operation &amp; maintenance, landscaping, highway safety, asset management and
+      beautification — with 24×7 monitoring and response on every corridor.</p>
+
+    <div class="proj-grid">
+      <article class="proj reveal">
+        <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Delhi–Meerut Expressway photos">
+          <div class="track">
+            <div class="slide"><img data-img="img10" alt="Delhi–Meerut Expressway corridor with landscaped medians" /></div>
+            <div class="slide"><img data-img="img07" alt="Median plantation and landscaping along a highway" /></div>
+            <div class="slide"><img data-img="img05" alt="Road safety works on an expressway" /></div>
+            <div class="slide"><img data-img="img11" alt="Crew painting black-and-white kerb markings on a live expressway" /></div>
+          </div>
+        </div>
+        <div class="body"><span class="kind">Expressway O&amp;M</span>
+          <h3>Delhi–Meerut Expressway (Delhi Section)</h3>
+          <p>Routine infrastructure upkeep, median and boulevard planting, road furniture and incident
+             management on one of India's busiest expressway corridors.</p>
+          <ul><li>O&amp;M</li><li>Landscaping</li><li>Highway safety</li><li>24×7 response</li></ul>
+        </div>
+      </article>
+      <article class="proj reveal">
+        <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Delhi Hapur Meerut Expressway photos">
+          <div class="track">
+            <div class="slide"><img data-img="img12" alt="Rampion maintenance vehicle with road-work-ahead signage on the Delhi–Hapur–Meerut corridor" /></div>
+            <div class="slide"><img data-img="img04" alt="Highway operations and maintenance crew at work" /></div>
+            <div class="slide"><img data-img="img13" alt="Crew fixing metal beam crash barrier posts with a hydraulic rig" /></div>
+          </div>
+        </div>
+        <div class="body"><span class="kind">Expressway O&amp;M</span>
+          <h3>Delhi Hapur Meerut Expressway Pvt. Ltd. (DHMEPL)</h3>
+          <p>End-to-end infrastructure care — routine upkeep, landscaping, safety systems and corridor beautification.</p>
+          <ul><li>O&amp;M</li><li>Asset management</li><li>Beautification</li></ul>
+        </div>
+      </article>
+      <article class="proj reveal">
+        <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Kokhraj–Handia Expressway photos">
+          <div class="track">
+            <div class="slide"><img data-img="img14" alt="Freshly maintained carriageway with chevron-marked median on the Kokhraj–Handia Expressway" /></div>
+            <div class="slide"><img data-img="img06" alt="Civil construction works beside a highway" /></div>
+            <div class="slide"><img data-img="img03" alt="Rampion site team in safety gear at a toolbox briefing under an expressway" /></div>
+          </div>
+        </div>
+        <div class="body"><span class="kind">Expressway O&amp;M</span>
+          <h3>Kokhraj–Handia Expressway Pvt. Ltd. (KHEPL)</h3>
+          <p>Highway operations, drainage and median maintenance keeping the corridor safe and serviceable year-round.</p>
+          <ul><li>O&amp;M</li><li>Drainage</li><li>Landscaping</li></ul>
+        </div>
+      </article>
+      <article class="proj reveal">
+        <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Kotwa–Muzaffarpur Tollway photos">
+          <div class="track">
+            <div class="slide"><img data-img="img15" alt="Smooth resurfaced highway stretch on the Kotwa–Muzaffarpur tollway" /></div>
+            <div class="slide"><img data-img="img16" alt="Crane lifting an ATMS structure into place beside a highway" /></div>
+            <div class="slide"><img data-img="img09" alt="Intelligent traffic systems equipment on a highway" /></div>
+          </div>
+        </div>
+        <div class="body"><span class="kind">Tollway O&amp;M</span>
+          <h3>Kotwa–Muzaffarpur Tollway Pvt. Ltd. (KMTPL)</h3>
+          <p>Periodic maintenance, road furniture and incident management across the tollway corridor in Bihar.</p>
+          <ul><li>O&amp;M</li><li>Road safety</li><li>24×7 response</li></ul>
+        </div>
+      </article>
+      <article class="proj reveal">
+        <div class="carousel" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Anishabad–Arwal NH-139 photos">
+          <div class="track">
+            <div class="slide"><img data-img="img17" alt="Crew maintaining the shoulder and plantation along NH-139, Anishabad–Arwal" /></div>
+            <div class="slide"><img data-img="img08" alt="Road marking machine applying lane markings" /></div>
+            <div class="slide"><img data-img="img02" alt="Aerial view of a multi-lane expressway interchange maintained by Rampion" /></div>
+          </div>
+        </div>
+        <div class="body"><span class="kind">National Highway O&amp;M</span>
+          <h3>Anishabad–Arwal (NH-139)</h3>
+          <p>Shoulder upkeep, plantation care and safety works on the NH-139 corridor near Patna.</p>
+          <ul><li>O&amp;M</li><li>Landscaping</li><li>Highway safety</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <p class="eyebrow" style="margin-top:64px">Case studies</p>
+    <h2 style="font-size:clamp(30px,4vw,42px)">Work on the ground</h2>
+    <div class="case-grid">
+      <article class="case reveal">
+        <img data-img="img16" alt="Crane lifting an ATMS structure into place beside a highway" />
+        <div class="body"><span class="kind">Completed project</span><h3>ATMS Installation</h3>
+        <p>Advanced Traffic Management Systems — precision foundation casting, efficient crane operation
+           and real-time data integration for intelligent monitoring.</p></div>
+      </article>
+      <article class="case reveal">
+        <img data-img="img13" alt="Crew fixing metal beam crash barrier posts with a hydraulic rig" />
+        <div class="body"><span class="kind">Road safety</span><h3>MBCB Fixing Work</h3>
+        <p>Heavy-duty metal beam crash barrier installation with accurate alignment — critical impact
+           absorption for enhanced commuter safety.</p></div>
+      </article>
+      <article class="case reveal">
+        <img data-img="img11" alt="Crew painting black-and-white kerb markings on a live expressway" />
+        <div class="body"><span class="kind">Road marking</span><h3>Painting Works</h3>
+        <p>Precision line application, anti-corrosive structural painting and high-visibility kerb
+           painting with durable, weather-resistant reflective finishes.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients">
+  <div class="wrap">
+    <p class="eyebrow">Clients &amp; partners</p>
+    <h2 style="font-size:clamp(32px,4.5vw,46px);color:var(--navy)">Trusted by industry leaders</h2>
+    <div class="client-names">
+      <span>Cube Highways</span><span>Welspun World</span><span>Ceigall</span><span>NXT Infra</span>
+    </div>
+    <p class="note">Our clients trust us to deliver — every time, every mile. Serving NHAI, MoRTH, EPC
+      contractors and infrastructure developers.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Let's build together</p>
+    <h2>Partner with Rampion</h2>
+    <p class="lead" style="margin-bottom:40px">Tell us about your corridor or project — we respond with a
+      mobilisation plan, not a brochure.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="c-block"><h3>Corporate office</h3>
+          <p>TS-1004, 10th Floor, Hope Tower, Galaxy Blue Sapphire,<br>Techzone IV, Greater Noida West, Uttar Pradesh</p></div>
+        <div class="c-block"><h3>Registered office</h3>
+          <p>Mishra Complex, Laheriasarai, Darbhanga, Bihar – 846001</p></div>
+        <div class="c-block"><h3>Phone</h3>
+          <p><a href="tel:+919899683660">+91 98996 83660</a><br>
+             <a href="tel:+919899683606">+91 98996 83606</a><br>
+             <a href="tel:+919199510942">+91 91995 10942</a></p></div>
+        <div class="c-block"><h3>Email</h3>
+          <p><a href="mailto:info@rampionconstruction.com">info@rampionconstruction.com</a><br>
+             <a href="mailto:shashi@rampionconstruction.com">shashi@rampionconstruction.com</a></p></div>
+        <div class="c-block"><h3>Website</h3>
+          <p><a href="https://www.rampionconstruction.com" target="_blank" rel="noopener">www.rampionconstruction.com</a></p></div>
+      </div>
+
+      <form class="enquiry" id="enquiryForm">
+        <h3>Send an enquiry</h3>
+        <p>Fill this in and send it straight to our team on WhatsApp or email.</p>
+        <div class="frow">
+          <div class="field"><label for="fName">Your name *</label>
+            <input id="fName" required autocomplete="name" placeholder="Full name" /></div>
+          <div class="field"><label for="fOrg">Company / organisation</label>
+            <input id="fOrg" autocomplete="organization" placeholder="Company name" /></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="fPhone">Phone *</label>
+            <input id="fPhone" required type="tel" autocomplete="tel" placeholder="+91 …" /></div>
+          <div class="field"><label for="fService">Service needed</label>
+            <select id="fService">
+              <option>Highway Operations &amp; Maintenance</option>
+              <option>Road Safety Infrastructure</option>
+              <option>Civil Construction</option>
+              <option>Landscaping &amp; Beautification</option>
+              <option>Road Marking &amp; Painting</option>
+              <option>Traffic Management &amp; ITS</option>
+              <option>Other / not sure yet</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="fMsg">Project details *</label>
+          <textarea id="fMsg" required placeholder="Corridor / location, scope of work, approximate length or quantity, timeline…"></textarea></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-wa" id="sendWa">Send on WhatsApp</button>
+          <button type="button" class="btn btn-navy" id="sendMail">Send by email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="logo-chip"><img data-img="img01" alt="Rampion Construction and Developers Pvt. Ltd." /></span>
+        <p class="tag">Building safer roads. Creating better infrastructure.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#home">Home</a><a href="#about">About us</a><a href="#services">Services</a>
+        <a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Contact links">
+        <a href="tel:+919899683660">+91 98996 83660</a>
+        <a href="mailto:info@rampionconstruction.com">info@rampionconstruction.com</a>
+        <a href="https://www.rampionconstruction.com" target="_blank" rel="noopener">www.rampionconstruction.com</a>
+      </nav>
+    </div>
+    <a class="wa-float" href="https://wa.me/919899683660?text=Hello%20Rampion%20Construction%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+       target="_blank" rel="noopener" aria-label="Chat with Rampion Construction on WhatsApp">WhatsApp us</a>
+    <div class="foot-base">
+      <span>© <span id="yr"></span> Rampion Construction &amp; Developers Pvt. Ltd. All rights reserved.</span>
+      <span>Greater Noida West, Uttar Pradesh · Darbhanga, Bihar</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/images-1.js"></script>
+<script src="assets/images-2.js"></script>
+<script src="assets/images-3.js"></script>
+<script src="assets/images-4.js"></script>
+<script src="assets/images-5.js"></script>
+<script src="assets/images-6.js"></script>
+<script>document.querySelectorAll("img[data-img]").forEach(function(img){var s=(window.RAMPION_IMAGES||{})[img.getAttribute("data-img")];if(s)img.src=s;});</script>
+<script>
+(function(){
+  var header=document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('solid', window.scrollY>40); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var burger=document.getElementById('burger'), nav=document.getElementById('mainNav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){ nav.classList.remove('open'); burger.textContent='☰'; }
+  });
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== Scroll effects — 1d: all, subtle =====
+     1a fade-up sections, 1b parallax on every photo, 1c stats count-up.
+     Skipped entirely for reduced-motion; content is never hidden without JS. */
+  if(!reduced && 'IntersectionObserver' in window){
+    // 1a: section headings/leads join the cards that already carry .reveal
+    // (skipping anything already inside a revealing block, to avoid doubles)
+    document.querySelectorAll(
+      '.sec .eyebrow,.sec h2,.sec .lead,.clients .eyebrow,.clients h2,.clients .client-names,.clients .note,.quote,.badges,.contact-grid > *,footer .foot > *'
+    ).forEach(function(el){
+      if(!el.closest('.reveal')) el.classList.add('reveal');
+    });
+    // stagger siblings that enter together (grids/rows where every child
+    // reveals), capped so nothing lags; lone headings get no delay
+    document.querySelectorAll('.reveal').forEach(function(el){
+      var kids=el.parentElement.children;
+      var sibs=Array.prototype.filter.call(kids,function(c){
+        return c.classList && c.classList.contains('reveal');
+      });
+      var i=sibs.indexOf(el);
+      if(i>0 && sibs.length===kids.length)
+        el.style.setProperty('--d',Math.min(i,5)*80+'ms');
+    });
+    // hero copy rises in on load, in reading order
+    document.querySelectorAll('.hero .tags,.hero h1,.hero p.sub,.hero .actions,.hero .stats')
+      .forEach(function(el,i){
+        el.classList.add('hero-rise');
+        el.style.setProperty('--d',(i*110)+'ms');
+      });
+
+    // 1b setup: wrap every content photo in a clipping frame the parallax
+    // can drift it inside (hero already has its own oversized background;
+    // the logo is deliberately left still)
+    var pxImgs=[];
+    document.querySelectorAll(
+      '.about-grid .photo img,.svc > img,.proj > img,.case > img'
+    ).forEach(function(img){
+      var frame=document.createElement('div');
+      frame.className='px';
+      img.parentNode.insertBefore(frame,img);
+      frame.appendChild(img);
+      pxImgs.push({frame:frame,img:img});
+    });
+
+    document.documentElement.classList.add('fx-on');
+
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+          // clear the stagger delay once settled so hovers stay responsive
+          setTimeout(function(){ en.target.style.removeProperty('--d'); },1000);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+    // 1c: stats count up when they first scroll into view
+    function count(el){
+      var target=+el.getAttribute('data-count'), t0=null;
+      function tick(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1400,1);
+        el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+        if(p<1)requestAnimationFrame(tick); }
+      requestAnimationFrame(tick);
+    }
+    var counters=document.querySelectorAll('[data-count]');
+    counters.forEach(function(el){ el.textContent='0'; });
+    var statsBox=document.querySelector('.stats');
+    if(statsBox){
+      var cio=new IntersectionObserver(function(entries){
+        if(entries[0].isIntersecting){
+          counters.forEach(count);
+          cio.disconnect();
+        }
+      },{threshold:.35});
+      cio.observe(statsBox);
+    } else {
+      counters.forEach(count);
+    }
+
+    // 1b: parallax — hero background and every framed photo drift slower
+    // than the page. Each photo is 16% taller than its frame (8% slack top
+    // and bottom) and shifts at most 7% of the frame height, so an edge is
+    // never exposed. One rAF-throttled pass handles all of them.
+    var hero=document.querySelector('.hero'), heroBg=document.querySelector('.hero .bg');
+    var ticking=false;
+    function parallax(){
+      ticking=false;
+      var y=window.scrollY, vh=window.innerHeight;
+      if(hero && heroBg && y<=hero.offsetHeight)
+        heroBg.style.transform='translate3d(0,'+(y*0.24).toFixed(1)+'px,0)';
+      for(var i=0;i<pxImgs.length;i++){
+        var r=pxImgs[i].frame.getBoundingClientRect();
+        if(r.bottom<0 || r.top>vh) continue; // off-screen: nothing to move
+        // -1 as the frame leaves the top, 0 centred, +1 entering at bottom
+        var p=(r.top+r.height/2-vh/2)/((vh+r.height)/2);
+        var shift=-p*r.height*0.07;
+        pxImgs[i].img.style.transform='translate3d(0,'+shift.toFixed(1)+'px,0)';
+      }
+    }
+    function queueParallax(){
+      if(!ticking){ ticking=true; requestAnimationFrame(parallax); }
+    }
+    window.addEventListener('scroll',queueParallax,{passive:true});
+    window.addEventListener('resize',queueParallax);
+    parallax();
+  }
+
+  /* Endless strip: the photo set is tripled in the DOM and we live in the
+     middle copy. Position wraps modulo one set, so sliding either way is
+     seamless forever — photos simply sit one after another. Dragging is
+     1:1 with the finger; on release the strip keeps the finger's velocity
+     and a critically-damped spring glides it onto the nearest photo. */
+  function Carousel(root, delay){
+    var track = root.querySelector(".track");
+    var originals = Array.prototype.slice.call(track.children);
+    var n = originals.length;
+    if (n < 2) return null;
+    var before = document.createDocumentFragment();
+    var after = document.createDocumentFragment();
+    originals.forEach(function(slide){
+      [before, after].forEach(function(frag){
+        var c = slide.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        var img = c.querySelector("img");
+        if (img) img.alt = "";
+        frag.appendChild(c);
+      });
+    });
+    track.insertBefore(before, originals[0]);
+    track.appendChild(after);
+    var imgs = root.querySelectorAll("img");
+    imgs.forEach(function(img){ img.draggable = false; });
+
+    var slides = Array.prototype.slice.call(track.children);
+    /* Step = one photo plus the gap after it; the photo itself is narrower
+       than the card and centred (offset), leaving a peek strip of the
+       previous photo on the left and the next photo on the right. */
+    var offset = 0;
+    function measure(){
+      var kids = track.children;
+      if (kids.length > 1) {
+        var step = kids[1].offsetLeft - kids[0].offsetLeft;
+        if (step > 0) {
+          offset = (root.clientWidth - kids[0].offsetWidth) / 2;
+          return step;
+        }
+      }
+      return root.clientWidth || 1;
+    }
+    var w = measure(), setW = w * n;
+    var pos = 0, vel = 0, target = null, stiffness = 95, damping = 19.5;
+    var raf = null, lastT = 0;
+    var dragging = false, startX = 0, startPos = 0, samples = [];
+    var visible = false, hover = false, focused = false, autoTimer = null;
+    var lastParallax = null;
+
+    function render(){
+      var norm = ((pos % setW) + setW) % setW;
+      var x = offset - (setW + norm);
+      track.style.transform = "translate3d(" + x + "px,0,0)";
+      /* Very faded peeks: full strength only at the centre, fading smoothly
+         down to a pale strip one photo away on either side. */
+      for (var i = 0; i < slides.length; i++) {
+        var d = Math.abs(x + i * w - offset) / w;
+        var t = d >= 1 ? 1 : d * d * (3 - 2 * d);
+        var op = 1 - 0.84 * t;
+        if (Math.abs((slides[i]._op || 1) - op) > 0.005) {
+          slides[i]._op = op;
+          slides[i].style.opacity = op.toFixed(3);
+        }
+      }
+    }
+    function stopAnim(){
+      if (raf) cancelAnimationFrame(raf);
+      raf = null; target = null;
+    }
+    function settle(){
+      raf = null; target = null; vel = 0;
+      pos = (((Math.round(pos / w)) % n) + n) % n * w;
+      render();
+      scheduleAuto();
+    }
+    function frame(now){
+      var dt = Math.min((now - lastT) / 1000, 0.032);
+      lastT = now;
+      var remaining = dt;
+      while (remaining > 0) {
+        var h = Math.min(remaining, 1 / 240);
+        vel += (-stiffness * (pos - target) - damping * vel) * h;
+        pos += vel * h;
+        remaining -= h;
+      }
+      render();
+      if (Math.abs(pos - target) < 0.4 && Math.abs(vel) < 10) {
+        pos = target; settle(); return;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function glideTo(t, v0, k, c){
+      target = t; vel = v0; stiffness = k; damping = c;
+      if (reduced) { pos = t; settle(); return; }
+      lastT = performance.now();
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    function step(dir){
+      if (dragging) return;
+      var base = target !== null ? target : Math.round(pos / w) * w;
+      clearTimeout(autoTimer);
+      glideTo(base + dir * w, vel, 95, 19.5);
+    }
+    function scheduleAuto(ms){
+      clearTimeout(autoTimer);
+      if (reduced) return;
+      autoTimer = setTimeout(function(){
+        if (visible && !hover && !focused && !dragging &&
+            !document.hidden && target === null) {
+          glideTo((Math.round(pos / w) + 1) * w, 0, 52, 14.5);
+        }
+      }, ms == null ? 3400 : ms);
+    }
+
+    root.addEventListener("pointerdown", function(e){
+      if (e.button !== undefined && e.button > 0) return;
+      dragging = true;
+      startX = e.clientX; startPos = pos;
+      samples = [{ t: e.timeStamp, x: e.clientX }];
+      stopAnim(); clearTimeout(autoTimer);
+      root.classList.add("dragging");
+      try { root.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    root.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      pos = startPos - (e.clientX - startX);
+      render();
+      samples.push({ t: e.timeStamp, x: e.clientX });
+      while (samples.length > 2 && e.timeStamp - samples[0].t > 120) samples.shift();
+    });
+    function endDrag(e, cancelled){
+      if (!dragging) return;
+      dragging = false;
+      root.classList.remove("dragging");
+      var v = 0;
+      if (!cancelled && samples.length > 1) {
+        var last = samples[samples.length - 1];
+        if (e.timeStamp - last.t <= 80) {
+          var first = samples[0];
+          var dt = (e.timeStamp - first.t) / 1000;
+          if (dt > 0.016) v = -(e.clientX - first.x) / dt;
+        }
+      }
+      v = Math.max(-2400, Math.min(2400, v));
+      var idx = Math.round((pos + v * 0.26) / w);
+      if (v > 550) idx = Math.max(idx, Math.floor(startPos / w) + 1);
+      if (v < -550) idx = Math.min(idx, Math.ceil(startPos / w) - 1);
+      glideTo(idx * w, v, 95, 19.5);
+    }
+    root.addEventListener("pointerup", function(e){ endDrag(e, false); });
+    root.addEventListener("pointercancel", function(e){ endDrag(e, true); });
+
+    root.addEventListener("keydown", function(e){
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    });
+    root.addEventListener("mouseenter", function(){
+      hover = true; clearTimeout(autoTimer);
+    });
+    root.addEventListener("mouseleave", function(){
+      hover = false; scheduleAuto(1800);
+    });
+    root.addEventListener("focusin", function(){
+      try { focused = root.matches(":focus-visible"); } catch (err) { focused = false; }
+      if (focused) clearTimeout(autoTimer);
+    });
+    root.addEventListener("focusout", function(){
+      focused = false; scheduleAuto(1800);
+    });
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) clearTimeout(autoTimer);
+      else scheduleAuto(1600);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        visible = entries[0].isIntersecting;
+        if (visible) scheduleAuto(2400 + delay);
+        else clearTimeout(autoTimer);
+      }, { threshold: 0.3 }).observe(root);
+    } else { visible = true; }
+    window.addEventListener("resize", function(){
+      var nw = measure();
+      if (nw && nw !== w) {
+        var ratio = nw / w;
+        pos *= ratio;
+        if (target !== null) target *= ratio;
+        w = nw; setW = w * n;
+      }
+      render();
+    });
+
+    render();
+    scheduleAuto(3000 + delay);
+    return {
+      parallax: function(){
+        if (reduced) return;
+        var r = root.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
+        var p = ((r.top + r.height / 2) - window.innerHeight / 2) / window.innerHeight;
+        p = Math.max(-1, Math.min(1, p));
+        var ty = Math.round(p * -24 * 10) / 10;
+        if (ty === lastParallax) return;
+        lastParallax = ty;
+        imgs.forEach(function(img){
+          img.style.transform = "translate3d(0," + ty + "px,0)";
+        });
+      }
+    };
+  }
+
+  var carousels = [];
+  document.querySelectorAll("[data-carousel]").forEach(function(el, i){
+    var c = Carousel(el, i * 700);
+    if (c) carousels.push(c);
+  });
+
+  /* Subtle vertical parallax inside every photo frame, rAF-throttled. */
+  var cTicking = false;
+  function carouselOnScroll(){
+    if (cTicking || reduced) return;
+    cTicking = true;
+    requestAnimationFrame(function(){
+      cTicking = false;
+      carousels.forEach(function(c){ c.parallax(); });
+    });
+  }
+  window.addEventListener("scroll", carouselOnScroll, { passive: true });
+  window.addEventListener("resize", carouselOnScroll);
+  carouselOnScroll();
+
+  // enquiry -> WhatsApp / email (no fake submit; opens the real channel with the message filled in)
+  function buildMessage(){
+    var name=document.getElementById('fName').value.trim();
+    var org=document.getElementById('fOrg').value.trim();
+    var phone=document.getElementById('fPhone').value.trim();
+    var svc=document.getElementById('fService').value;
+    var msg=document.getElementById('fMsg').value.trim();
+    if(!name||!phone||!msg){
+      document.getElementById('enquiryForm').reportValidity();
+      return null;
+    }
+    return 'Hello Rampion Construction,\n\nName: '+name+(org?'\nCompany: '+org:'')+
+      '\nPhone: '+phone+'\nService needed: '+svc+'\n\nProject details:\n'+msg;
+  }
+  document.getElementById('sendWa').addEventListener('click',function(){
+    var m=buildMessage(); if(!m)return;
+    window.open('https://wa.me/919899683660?text='+encodeURIComponent(m),'_blank','noopener');
+  });
+  document.getElementById('sendMail').addEventListener('click',function(){
+    var m=buildMessage(); if(!m)return;
+    window.location.href='mailto:info@rampionconstruction.com?subject='+
+      encodeURIComponent('Website enquiry — '+document.getElementById('fService').value)+
+      '&body='+encodeURIComponent(m);
+  });
+})();
+</script>
+</body>
+</html>
