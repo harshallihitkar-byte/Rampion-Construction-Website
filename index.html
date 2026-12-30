@@ -1106,6 +1106,17 @@ html.fx-on .case .px{position:absolute;inset:0}
       if (!dragging) return;
       dragging = false;
       root.classList.remove("dragging");
+      /* Tap/click (not a drag) on a faded peek slides that photo to the
+         centre: left peek = previous, right peek = next. A tap on the
+         centred photo just settles back where it was. */
+      if (!cancelled && Math.abs(e.clientX - startX) < 8) {
+        var rect = root.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        if (x < offset) { step(-1); return; }
+        if (x > root.clientWidth - offset) { step(1); return; }
+        glideTo(Math.round(pos / w) * w, 0, 95, 19.5);
+        return;
+      }
       var v = 0;
       if (!cancelled && samples.length > 1) {
         var last = samples[samples.length - 1];
