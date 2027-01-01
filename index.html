@@ -189,7 +189,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-c
 /* footer */
 footer{background:var(--navy);color:#c9d6e1;padding:56px 0 34px}
 .foot{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;align-items:flex-start}
-footer .tag{font-family:var(--head);font-size:28px;text-transform:uppercase;color:#fff;font-weight:600;max-width:26ch;line-height:1.15;margin-top:18px}
+footer .tag{font-family:var(--head);font-size:30px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;color:#fff;font-weight:600;max-width:26ch;line-height:1.15;margin-top:18px}
 footer nav{display:flex;flex-direction:column;gap:6px}
 footer nav a{color:#c9d6e1;text-decoration:none;font-weight:500;padding:6px 0}
 footer nav a:hover{color:var(--orange)}
@@ -233,7 +233,7 @@ footer nav a:hover{color:var(--orange)}
   .foot{display:grid;grid-template-columns:minmax(260px,1.35fr) minmax(140px,.65fr) minmax(280px,1fr);
     gap:48px;align-items:start}
   footer .tag{margin-top:20px}
-  footer nav{gap:2px}
+  footer nav{gap:2px;padding-top:10px}
   footer nav::before{font-family:var(--head);font-weight:700;letter-spacing:.22em;
     text-transform:uppercase;color:var(--orange);font-size:16px;margin-bottom:12px}
   footer nav[aria-label="Footer"]::before{content:"Quick links"}
